@@ -1,0 +1,153 @@
+Put your HTML text here<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>My Income & Expense Pro</title>
+<script>
+(function(){
+  function icon(s){var c=document.createElement('canvas');c.width=c.height=s;var d=c.getContext('2d');d.fillStyle='#10233f';d.fillRect(0,0,s,s);var u=s/512;[[130,110,'#2463eb'],[222,180,'#129568'],[314,260,'#f59e0b']].forEach(function(b){d.fillStyle=b[2];var x=b[0]*u,w=68*u,h=b[1]*u,y=390*u-h,r=14*u;d.beginPath();d.moveTo(x+r,y);d.arcTo(x+w,y,x+w,y+h,r);d.lineTo(x+w,y+h);d.lineTo(x,y+h);d.arcTo(x,y,x+w,y,r);d.closePath();d.fill()});return c.toDataURL('image/png')}
+  var i192=icon(192),i512=icon(512);
+  var base=location.href.split('#')[0].split('?')[0];
+  var m={name:'My Income & Expense Pro',short_name:'Income Pro',start_url:base,scope:base.replace(/[^\/]*$/,''),display:'standalone',background_color:'#10233f',theme_color:'#10233f',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  var a=document.createElement('link');a.rel='apple-touch-icon';a.href=i192;document.head.appendChild(a);
+  var f=document.createElement('link');f.rel='icon';f.href=i192;document.head.appendChild(f);
+})();
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;font-family:system-ui,sans-serif;color:#172337;padding-bottom:70px}
+header{background:linear-gradient(125deg,#10233f,#245b9b);color:#fff;padding:18px}
+h1{font-size:21px;margin:0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;background:#fff;box-shadow:0 -3px 12px #0002;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:12px 2px;font-size:11px;font-weight:700;color:#68758a;border-top:3px solid transparent}
+nav .on{color:#2463eb;border-color:#2463eb}
+main{max-width:800px;margin:auto;padding:12px}
+.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 8px}
+input,select{width:100%;padding:11px;margin:4px 0;border:1px solid #d9e1ec;border-radius:9px;font-size:14px;background:#fff}
+.b{border:0;border-radius:9px;padding:10px 14px;background:#2463eb;color:#fff;font-weight:700;margin:6px 4px 0 0}
+.s{padding:6px 9px;font-size:11px;background:#eaf0fa;color:#24436c}
+.r{background:#fff0f0;color:#c33}
+.i{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e5eaf2;font-size:13px}
+.i small{display:block;color:#718096}
+.i>:last-child{text-align:right}
+.g{color:#129568}
+.x{color:#dc5353}
+.bar{height:8px;background:#edf1f6;border-radius:9px;margin:5px 0}
+.bar i{display:block;height:100%;border-radius:9px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:#f3f6fb;border-radius:12px;padding:10px}
+.k small{display:block;color:#718096;font-size:11px}
+.k b{font-size:17px}
+.k em{display:block;font-style:normal;font-size:11px;font-weight:700;margin-top:2px}
+.up{color:#129568}.dn{color:#dc5353}
+svg{width:100%;height:auto;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin-top:6px}
+.lg span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+</style>
+</head>
+<body>
+<header><h1>My Income &amp; Expense Pro</h1></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,now=()=>iso(new Date());
+const DAYS=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday'],uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const blank=()=>({incomes:[],expenses:[],budgets:[['Shop Due',10000],['House Rent',20000],['Electricity Bill',2000],['Internet Bill',1000]].map(([name,amount])=>({id:uid(),name,amount})),sources:['Salary','Business Income','Gift','Freelance','Other Income'],settings:{currency:'৳'},routeExpenses:[],routeBudgets:DAYS.map((day,i)=>({id:'rb'+i,day,name:'Route '+(i+1),amount:[150,100,100,200,100,50][i]}))});
+let db;try{db={...blank(),...JSON.parse(localStorage.getItem('miepro_data'))}}catch(e){db=blank()}
+let tab='Dashboard',edit=null,date=now(),period='monthly';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>db.settings.currency+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+const sum=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
+const save=()=>{localStorage.setItem('miepro_data',JSON.stringify(db));edit=null;render()};
+const card=(t,h)=>`<div class="c"><h2>${t}</h2>${h}</div>`;
+const inp=(id,type,ph,v='')=>`<input id="${id}" type="${type}" placeholder="${ph}" value="${esc(v)}">`;
+const sel=(id,list,v)=>`<select id="${id}">${list.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const btn=(t,f,c='')=>`<button class="b ${c}" onclick="${f}">${t}</button>`;
+const row=(a,b,c)=>`<div class="i"><div><b>${esc(a)}</b><small>${esc(b)}</small></div><div>${c}</div></div>`;
+const bar=(v,max)=>`<div class="bar"><i style="width:${max?Math.min(100,100*v/max):0}%;background:${v>max?'#dc5353':'#129568'}"></i></div>`;
+const acts=(k,id)=>`<br>${btn('Edit',`edit='${id}';render();scrollTo(0,0)`,'s')}${btn('Delete',`del('${k}','${id}')`,'s r')}`;
+const list=(k,title,cls)=>db[k].slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>row(title(x),`${x.date} ${x.desc||''} ${x.note||''}`,`<b class="${cls}">${money(x.amount)}</b>${acts(k,x.id)}`)).join('')||'<small>No records yet.</small>';
+function del(k,id){if(!confirm('Delete this item?'))return;const o=db[k].find(x=>x.id===id);
+if(k==='routeExpenses')db.expenses=db.expenses.filter(e=>e.id!==o.expenseId);
+if(k==='expenses')db.routeExpenses=db.routeExpenses.filter(r=>r.expenseId!==id);
+db[k]=db[k].filter(x=>x.id!==id);save()}
+function add(k){const o=db[k].find(x=>x.id===edit),x={...o,id:o?o.id:uid(),date:$('d').value,amount:+$('a').value,note:$('n').value.trim()};
+if(!x.date||!(x.amount>0))return alert('Enter date and a valid amount.');
+if(k==='incomes'){x.source=$('k').value.trim();if(!x.source)return alert('Enter income source.');if(!db.sources.includes(x.source))db.sources.push(x.source)}
+else{x.desc=$('t').value.trim();if(k==='expenses')x.category=$('k').value;else x.day=$('k').value}
+o?Object.assign(o,x):db[k].push(x);
+if(k==='routeExpenses'){let e=db.expenses.find(e=>e.id===x.expenseId);if(!e){e={id:uid()};x.expenseId=e.id;db.expenses.push(e);if(o)o.expenseId=e.id;else db[k][db[k].length-1].expenseId=e.id}
+Object.assign(e,{date:x.date,amount:x.amount,category:'Route Expense',desc:x.day+' · '+x.desc,note:x.note})}
+else if(k==='expenses'){const r=db.routeExpenses.find(r=>r.expenseId===x.id);if(r)Object.assign(r,{date:x.date,amount:x.amount})}
+save()}
+function form(k){const o=db[k].find(x=>x.id===edit)||{};
+return inp('d','date','',o.date||now())+inp('a','number','Amount',o.amount)+
+(k==='incomes'?inp('k','text','Income source',o.source)+`<small>${db.sources.map(esc).join(', ')}</small>`:
+k==='expenses'?sel('k',[...db.budgets.map(b=>b.name),'Route Expense'],o.category)+inp('t','text','Paid to / description',o.desc):
+sel('k',DAYS,o.day)+inp('t','text','Description',o.desc))+
+inp('n','text','Note',o.note)+btn('Save',`add('${k}')`)+btn('Clear','edit=null;render()','s')}
+function totals(f){const i=sum(db.incomes.filter(f)),o=sum(db.expenses.filter(f));
+return row('Income','',`<b class="g">${money(i)}</b>`)+row('Expense','',`<b class="x">${money(o)}</b>`)+row('Balance','Saving rate '+(i?(100*(i-o)/i).toFixed(1):0)+'%',`<b>${money(i-o)}</b>`)+bar(o,i)}
+function range(){const d=new Date(date+'T12:00'),y=d.getFullYear(),m=d.getMonth();
+if(period==='daily')return[date,date];
+if(period==='weekly'){d.setDate(d.getDate()-(d.getDay()+1)%7);const a=iso(d);d.setDate(d.getDate()+6);return[a,iso(d)]}
+if(period==='monthly')return[iso(new Date(y,m,1)),iso(new Date(y,m+1,0))];
+return[y+'-01-01',y+'-12-31']}
+const views={
+Income:()=>card('Add Income',form('incomes'))+card('Total '+money(sum(db.incomes)),list('incomes',x=>x.source,'g')),
+Expense:()=>{const m=now().slice(0,7);return card('Add Expense',form('expenses'))+card('This Month Budget',db.budgets.map(b=>{const s=sum(db.expenses.filter(e=>e.category===b.name&&e.date.startsWith(m)));return row(b.name,(s>b.amount?'Over ':'Left ')+money(Math.abs(b.amount-s)),money(s)+' / '+money(b.amount))+bar(s,b.amount)}).join(''))+card('Total '+money(sum(db.expenses)),list('expenses',x=>x.category,'x'))},
+Report:()=>{const[a,b]=range(),f=x=>x.date>=a&&x.date<=b,y=date.slice(0,4);
+return card('Report',`<input type="date" value="${date}" onchange="date=this.value||now();render()">`+['daily','weekly','monthly','yearly'].map(p=>btn(p,`period='${p}';render()`,p===period?'':'s')).join('')+totals(f))+
+card('Activity',[...db.incomes.filter(f).map(x=>row(x.source,x.date,`<b class="g">${money(x.amount)}</b>`)),...db.expenses.filter(f).map(x=>row(x.category,x.date+' '+(x.desc||''),`<b class="x">${money(x.amount)}</b>`))].join('')||'<small>No activity.</small>')+
+card('Year '+y,Array.from({length:12},(_,i)=>{const k=y+'-'+pad(i+1),f=x=>x.date.startsWith(k),n=sum(db.incomes.filter(f)),o=sum(db.expenses.filter(f));return row(new Date(2020,i).toLocaleString('en',{month:'long'}),'In '+money(n)+' · Out '+money(o),money(n-o))}).join(''))},
+Route:()=>card('Weekly Route Budget',db.routeBudgets.map(r=>{const s=sum(db.routeExpenses.filter(e=>e.day===r.day));return row(r.day+' · '+r.name,'Spent '+money(s)+' of '+money(r.amount),btn('Edit',`route('${r.day}')`,'s'))+bar(s,r.amount)}).join(''))+card('Add Route Expense',form('routeExpenses'))+card('Records',list('routeExpenses',x=>x.day,'x')),
+Settings:()=>card('Budget Categories',db.budgets.map(b=>row(b.name,money(b.amount),btn('Delete',`del('budgets','${b.id}')`,'s r'))).join('')+inp('cn','text','Category')+inp('cb','number','Monthly budget')+btn('Add / Update','category()'))+
+card('Currency',sel('cur',['৳','$','₹'],db.settings.currency)+btn('Save',"db.settings.currency=$('cur').value;save()"))+
+card('Backup & Restore',btn('Download Backup','backup()')+'<input type="file" accept=".json" onchange="restore(this.files[0])">'+btn('Delete All Data',"if(confirm('Delete ALL data?')){db=blank();save()}",'r'))};
+const COL=['#2463eb','#129568','#dc5353','#f59e0b','#8b5cf6','#06b6d4','#ec4899','#84cc16'];
+const pct=(c,p)=>p?((c-p)/p*100):(c?100:0);
+const chg=(c,p,goodUp=true)=>{const v=pct(c,p),u=v>=0,good=goodUp?u:!u;return `<em class="${good?'up':'dn'}">${u?'▲':'▼'} ${Math.abs(v).toFixed(1)}% vs last month</em>`};
+const kpi=(t,v,e='')=>`<div class="k"><small>${t}</small><b>${v}</b>${e}</div>`;
+function barChart(data){const W=360,H=190,mx=Math.max(1,...data.flatMap(d=>[d.a,d.b])),bw=11;
+let g='';data.forEach((d,i)=>{const x=10+i*29,h1=150*d.a/mx,h2=150*d.b/mx;
+g+=`<rect x="${x}" y="${165-h1}" width="${bw}" height="${h1}" rx="2" fill="#129568"/><rect x="${x+bw+1}" y="${165-h2}" width="${bw}" height="${h2}" rx="2" fill="#dc5353"/><text x="${x+bw}" y="180" font-size="8" text-anchor="middle" fill="#718096">${d.l}</text>`});
+return `<svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="lg"><span><i style="background:#129568"></i>Income</span><span><i style="background:#dc5353"></i>Expense</span></div>`}
+function donut(items){const t=items.reduce((s,x)=>s+x.v,0);if(!t)return '<small>No expense this month.</small>';
+let a=-Math.PI/2,g='';const R=70,r=42,cx=90,cy=90;
+items.forEach((x,i)=>{const d=2*Math.PI*x.v/t,b=a+d,L=d>Math.PI?1:0;
+if(items.length===1){g+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${COL[0]}" stroke-width="${R-r}"/>`}
+else g+=`<path d="M${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)}A${R} ${R} 0 ${L} 1 ${cx+R*Math.cos(b)} ${cy+R*Math.sin(b)}L${cx+r*Math.cos(b)} ${cy+r*Math.sin(b)}A${r} ${r} 0 ${L} 0 ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}Z" fill="${COL[i%8]}"/>`;a=b});
+return `<svg viewBox="0 0 180 180" style="max-width:220px;margin:auto">${g}<text x="90" y="94" font-size="11" text-anchor="middle" fill="#172337" font-weight="700">${money(t)}</text></svg><div class="lg">${items.map((x,i)=>`<span><i style="background:${COL[i%8]}"></i>${esc(x.n)} ${(100*x.v/t).toFixed(1)}%</span>`).join('')}</div>`}
+function lineChart(pts){const W=360,H=150,mx=Math.max(1,...pts),n=pts.length;
+const xy=pts.map((v,i)=>[10+i*(340/Math.max(1,n-1)),130-110*v/mx]);
+return `<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="#2463eb" stroke-width="2" points="${xy.map(p=>p.join(',')).join(' ')}"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#2463eb"/>`).join('')}<text x="10" y="147" font-size="9" fill="#718096">1</text><text x="350" y="147" font-size="9" text-anchor="end" fill="#718096">${n}</text></svg>`}
+views.Dashboard=()=>{
+const d=new Date(date+'T12:00'),y=d.getFullYear(),m=d.getMonth(),k=y+'-'+pad(m+1),pk=iso(new Date(y,m-1,1)).slice(0,7);
+const fm=p=>x=>x.date.startsWith(p);
+const ci=sum(db.incomes.filter(fm(k))),ce=sum(db.expenses.filter(fm(k))),pi=sum(db.incomes.filter(fm(pk))),pe=sum(db.expenses.filter(fm(pk)));
+const bal=ci-ce,sr=ci?(100*bal/ci).toFixed(1):0;
+const months=Array.from({length:12},(_,i)=>{const q=y+'-'+pad(i+1);return{l:new Date(2020,i).toLocaleString('en',{month:'short'}),a:sum(db.incomes.filter(fm(q))),b:sum(db.expenses.filter(fm(q)))}});
+const cats={};db.expenses.filter(fm(k)).forEach(x=>cats[x.category]=(cats[x.category]||0)+Number(x.amount||0));
+const items=Object.entries(cats).map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v);
+const dim=new Date(y,m+1,0).getDate(),daily=Array.from({length:dim},(_,i)=>sum(db.expenses.filter(x=>x.date===k+'-'+pad(i+1))));
+const rs=db.routeBudgets.map(r=>({r,s:sum(db.routeExpenses.filter(e=>e.day===r.day&&e.date.startsWith(k)))}));
+return card('Dashboard',`<input type="date" value="${date}" onchange="date=this.value||now();render()">`+`<div class="kp">${kpi('Income',money(ci),chg(ci,pi,true))}${kpi('Expense',money(ce),chg(ce,pe,false))}${kpi('Balance',money(bal),`<em>${bal>=0?'Surplus':'Deficit'}</em>`)}${kpi('Saving Rate',sr+'%',`<em>Prev ${pi?(100*(pi-pe)/pi).toFixed(1):0}%</em>`)}</div>`)+
+card('Income vs Expense · '+y,barChart(months))+
+card('Expense by Category (%)',donut(items))+
+card('Daily Expense · '+new Date(2020,m).toLocaleString('en',{month:'long'}),lineChart(daily))+
+card('Route Volume (this month)',rs.map(({r,s})=>{const mb=r.amount*4,p=mb?(100*s/mb).toFixed(0):0;return row(r.day+' · '+r.name,'Spent '+money(s)+' · '+p+'% of ~'+money(mb),`<b class="${s>mb?'x':'g'}">${p}%</b>`)+bar(s,mb)}).join(''))};
+function category(){const n=$('cn').value.trim(),v=+$('cb').value;if(!n||!(v>=0))return alert('Enter category and budget.');const b=db.budgets.find(b=>b.name===n);b?b.amount=v:db.budgets.push({id:uid(),name:n,amount:v});save()}
+function route(day){const r=db.routeBudgets.find(r=>r.day===day),n=prompt('Route name',r.name);if(n===null)return;const v=prompt('Daily budget',r.amount);if(v===null||!(+v>=0))return;r.name=n||r.name;r.amount=+v;save()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({data:db})],{type:'application/json'}));a.download='backup-'+now()+'.json';a.click()}
+async function restore(f){try{const o=JSON.parse(await f.text()),d=o.data||o;if(!Array.isArray(d.incomes)||!Array.isArray(d.expenses))throw 0;if(confirm('Replace current data?')){db={...blank(),...d};save()}}catch(e){alert('Invalid backup file.')}}
+function render(){const order=['Dashboard','Income','Expense','Report','Route','Settings'];$('nav').innerHTML=order.filter(t=>views[t]).map(t=>`<button class="${t===tab?'on':''}" onclick="tab='${t}';edit=null;render()">${t}</button>`).join('');$('app').innerHTML=views[tab]()}
+render();
+</script>
+</body>
+</html>
