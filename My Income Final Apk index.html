@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>My Income & Expense Pro</title>
+<script>
+(function(){
+  function icon(s){var c=document.createElement('canvas');c.width=c.height=s;var d=c.getContext('2d');d.fillStyle='#10233f';d.fillRect(0,0,s,s);var u=s/512;[[130,110,'#2463eb'],[222,180,'#129568'],[314,260,'#f59e0b']].forEach(function(b){d.fillStyle=b[2];var x=b[0]*u,w=68*u,h=b[1]*u,y=390*u-h,r=14*u;d.beginPath();d.moveTo(x+r,y);d.arcTo(x+w,y,x+w,y+h,r);d.lineTo(x+w,y+h);d.lineTo(x,y+h);d.arcTo(x,y,x+w,y,r);d.closePath();d.fill()});return c.toDataURL('image/png')}
+  var i192=icon(192),i512=icon(512);
+  var base=location.href.split('#')[0].split('?')[0];
+  var m={name:'My Income & Expense Pro',short_name:'Income Pro',start_url:base,scope:base.replace(/[^\/]*$/,''),display:'standalone',background_color:'#10233f',theme_color:'#10233f',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  var a=document.createElement('link');a.rel='apple-touch-icon';a.href=i192;document.head.appendChild(a);
+  var f=document.createElement('link');f.rel='icon';f.href=i192;document.head.appendChild(f);
+})();
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f9;font-family:system-ui,sans-serif;color:#172337;padding-bottom:100px}
+header{background:linear-gradient(125deg,#10233f,#245b9b 60%,#2f7fd1);color:#fff;padding:20px 18px;box-shadow:0 4px 14px #10233f44}
+h1{font-size:22px;margin:0;letter-spacing:.3px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:3px;background:#fff;box-shadow:0 -4px 16px #0003;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-width:0;border:0;border-radius:14px;background:#f1f4f9;padding:9px 0 8px;font-size:11.5px;font-weight:800;color:#4b5a70;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button .ic{font-size:24px;line-height:1}
+nav button.on{color:#fff;box-shadow:0 3px 10px #0003;transform:translateY(-3px)}
+nav button[data-t=Dashboard].on{background:linear-gradient(135deg,#2463eb,#5b8def)}
+nav button[data-t=Income].on{background:linear-gradient(135deg,#0f9d6b,#34d399)}
+nav button[data-t=Expense].on{background:linear-gradient(135deg,#dc3b3b,#f87171)}
+nav button[data-t=Report].on{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+nav button[data-t=Route].on{background:linear-gradient(135deg,#e08a00,#fbbf24)}
+nav button[data-t=Settings].on{background:linear-gradient(135deg,#334155,#64748b)}
+main{max-width:800px;margin:auto;padding:12px}
+.c{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #1b2f5214}
+h2{font-size:16px;margin:0 0 8px;color:#10233f}
+input,select{width:100%;padding:11px;margin:4px 0;border:1px solid #d9e1ec;border-radius:10px;font-size:14px;background:#fff}
+.b{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,#2463eb,#4f86f0);color:#fff;font-weight:700;margin:6px 4px 0 0}
+.s{padding:6px 9px;font-size:11px;background:#eaf0fa;color:#24436c}
+.r{background:#fff0f0;color:#c33}
+.q{border-bottom:1px solid #e5eaf2;padding:8px 0;font-size:14px}
+.q div{display:grid;grid-template-columns:2fr 3fr;gap:6px}
+.i{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e5eaf2;font-size:13px}
+.i small{display:block;color:#718096}
+.i>:last-child{text-align:right}
+.g{color:#129568}
+.x{color:#dc5353}
+.bar{height:9px;background:#edf1f6;border-radius:9px;margin:5px 0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.k{border-radius:14px;padding:11px;color:#fff}
+.k:nth-child(1){background:linear-gradient(135deg,#0f9d6b,#34d399)}
+.k:nth-child(2){background:linear-gradient(135deg,#dc3b3b,#f87171)}
+.k:nth-child(3){background:linear-gradient(135deg,#2463eb,#5b8def)}
+.k:nth-child(4){background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.k small{display:block;font-size:11px}
+.k b{font-size:18px}
+.k em{display:block;font-style:normal;font-size:11px;font-weight:700;margin-top:2px}
+svg{width:100%;height:auto;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin-top:6px}
+.lg span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+</style>
+</head>
+<body>
+<header><h1>My Income &amp; Expense Pro</h1></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,now=()=>iso(new Date());
+const DAYS=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday'],uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const blank=()=>({incomes:[],expenses:[],budgets:[['Shop Due',10000],['House Rent',20000],['Electricity Bill',2000],['Internet Bill',1000]].map(([name,amount])=>({id:uid(),name,amount})),sources:['Salary','Business Income','Gift','Freelance','Other Income'],settings:{currency:'৳'},savings:[],debts:[],routeExpenses:[],routeBudgets:DAYS.map((day,i)=>({id:'rb'+i,day,name:'Route '+(i+1),amount:[150,100,100,200,100,50][i]}))});
+let db;try{db={...blank(),...JSON.parse(localStorage.getItem('miepro_data'))}}catch(e){db=blank()}
+let tab='Dashboard',edit=null,date=now(),period='monthly';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>db.settings.currency+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+const sum=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
+let save=()=>{localStorage.setItem('miepro_data',JSON.stringify(db));edit=null;render()};
+const card=(t,h)=>`<div class="c"><h2>${t}</h2>${h}</div>`;
+const inp=(id,type,ph,v='')=>`<input id="${id}" type="${type}" placeholder="${ph}" value="${esc(v)}">`;
+const sel=(id,list,v)=>`<select id="${id}">${list.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const btn=(t,f,c='')=>`<button class="b ${c}" onclick="${f}">${t}</button>`;
+const row=(a,b,c)=>`<div class="i"><div><b>${esc(a)}</b><small>${esc(b)}</small></div><div>${c}</div></div>`;
+const bar=(v,max)=>`<div class="bar"><i style="width:${max?Math.min(100,100*v/max):0}%;background:${v>max?'linear-gradient(90deg,#dc3b3b,#f87171)':'linear-gradient(90deg,#0f9d6b,#34d399)'}"></i></div>`;
+const acts=(k,id)=>`<br>${btn('Edit',`edit='${id}';render();$('d').scrollIntoView({block:'center'})`,'s')}${btn('Delete',`del('${k}','${id}')`,'s r')}`;
+const list=(k,title,cls)=>db[k].slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>row(title(x),`${x.date} ${x.desc||''} ${x.note||''}`,`<b class="${cls}">${money(x.amount)}</b>${acts(k,x.id)}`)).join('')||'<small>No records yet.</small>';
+function del(k,id){if(!confirm('Delete this item?'))return;const o=db[k].find(x=>x.id===id);
+if(k==='routeExpenses')db.expenses=db.expenses.filter(e=>e.id!==o.expenseId);
+if(k==='expenses')db.routeExpenses=db.routeExpenses.filter(r=>r.expenseId!==id);
+db[k]=db[k].filter(x=>x.id!==id);save()}
+function add(k){const o=db[k].find(x=>x.id===edit),x={...o,id:o?o.id:uid(),date:$('d').value,amount:+$('a').value,note:$('n').value.trim()};
+if(!x.date||!(x.amount>0))return alert('Enter date and a valid amount.');
+if(k==='incomes'){x.source=$('k').value.trim();if(!x.source)return alert('Enter income source.');if(!db.sources.includes(x.source))db.sources.push(x.source)}
+else{x.desc=$('t').value.trim();if(k==='expenses')x.category=$('k').value;else x.day=$('k').value.split(' · ')[0]}
+o?Object.assign(o,x):db[k].push(x);
+if(k==='routeExpenses'){const r=o||x;let e=db.expenses.find(e=>e.id===r.expenseId);if(!e){e={id:uid()};r.expenseId=e.id;db.expenses.push(e)}
+Object.assign(e,{date:x.date,amount:x.amount,category:'Route Expense',desc:x.day+' · '+x.desc,note:x.note})}
+else if(k==='expenses'){const r=db.routeExpenses.find(r=>r.expenseId===x.id);if(r)Object.assign(r,{date:x.date,amount:x.amount})}
+save()}
+function form(k){const o=db[k].find(x=>x.id===edit)||{};
+const rn=r=>r.day+' · '+r.name;
+let pick='';
+if(k==='expenses'){const names=db.budgets.map(b=>b.name).concat('Route Expense');if(o.category&&!names.includes(o.category))names.push(o.category);pick=sel('k',names,o.category)}
+if(k==='routeExpenses'){const r=db.routeBudgets.find(r=>r.day===o.day);pick=sel('k',db.routeBudgets.map(rn),r?rn(r):'')}
+return inp('d','date','',o.date||now())+pick+inp('a','number','টাকা',o.amount)+
+(k==='incomes'?inp('k','text','Income source',o.source)+`<small>${db.sources.map(esc).join(', ')}</small>`:inp('t','text','বিবরণ',o.desc))+
+inp('n','text','Note',o.note)+btn('Save',`add('${k}')`)+btn('Clear','edit=null;render()','s')}
+const quickNames=k=>k==='expenses'?db.budgets.map(b=>b.name):db.routeBudgets.map(r=>r.day+' · '+r.name);
+function quick(k){return inp('qd','date','',now())+quickNames(k).map((n,i)=>`<div class="q"><b>${esc(n)}</b><div><input id="qa${i}" type="number" inputmode="decimal" placeholder="টাকা"><input id="qt${i}" type="text" placeholder="বিবরণ"></div></div>`).join('')+btn('Save',`quickSave('${k}')`)}
+function quickSave(k){const d=$('qd').value;if(!d)return alert('তারিখ দিন।');
+const filled=quickNames(k).map((n,i)=>({i,n,amount:+$('qa'+i).value,desc:$('qt'+i).value.trim()})).filter(f=>f.amount>0);
+if(!filled.length)return alert('অন্তত একটি ঘরে টাকা লিখুন।');
+filled.forEach(f=>{const x={id:uid(),date:d,amount:f.amount,desc:f.desc,note:''};
+if(k==='expenses')db.expenses.push({...x,category:f.n});
+else{const day=db.routeBudgets[f.i].day,eid=uid();db.routeExpenses.push({...x,day,expenseId:eid});db.expenses.push({...x,id:eid,category:'Route Expense',desc:day+' · '+f.desc})}});
+save()}
+const entry=(k,t)=>db[k].some(x=>x.id===edit)?card('Edit '+t,form(k)):card('Add '+t,quick(k));
+function totals(f){const i=sum(db.incomes.filter(f)),o=sum(db.expenses.filter(f));
+return row('Income','',`<b class="g">${money(i)}</b>`)+row('Expense','',`<b class="x">${money(o)}</b>`)+row('Balance','Saving rate '+(i?(100*(i-o)/i).toFixed(1):0)+'%',`<b>${money(i-o)}</b>`)+bar(o,i)}
+function range(){const d=new Date(date+'T12:00'),y=d.getFullYear(),m=d.getMonth();
+if(period==='daily')return[date,date];
+if(period==='weekly'){d.setDate(d.getDate()-(d.getDay()+1)%7);const a=iso(d);d.setDate(d.getDate()+6);return[a,iso(d)]}
+if(period==='monthly')return[iso(new Date(y,m,1)),iso(new Date(y,m+1,0))];
+return[y+'-01-01',y+'-12-31']}
+const views={
+Income:()=>card('Add Income',form('incomes'))+card('Total '+money(sum(db.incomes)),list('incomes',x=>x.source,'g')),
+Expense:()=>{const m=now().slice(0,7);return card('This Month Budget',db.budgets.map(b=>{const s=sum(db.expenses.filter(e=>e.category===b.name&&e.date.startsWith(m)));return row(b.name,(s>b.amount?'Over ':'Left ')+money(Math.abs(b.amount-s)),money(s)+' / '+money(b.amount))+bar(s,b.amount)}).join(''))+entry('expenses','Expense')+card('Total '+money(sum(db.expenses)),list('expenses',x=>x.category,'x'))},
+Report:()=>{const[a,b]=range(),f=x=>x.date>=a&&x.date<=b,y=date.slice(0,4);
+return card('Report',`<input type="date" value="${date}" onchange="date=this.value||now();render()">`+['daily','weekly','monthly','yearly'].map(p=>btn(p,`period='${p}';render()`,p===period?'':'s')).join('')+totals(f))+
+card('Activity',[...db.incomes.filter(f).map(x=>row(x.source,x.date,`<b class="g">${money(x.amount)}</b>`)),...db.expenses.filter(f).map(x=>row(x.category,x.date+' '+(x.desc||''),`<b class="x">${money(x.amount)}</b>`))].join('')||'<small>No activity.</small>')+
+card('Year '+y,Array.from({length:12},(_,i)=>{const k=y+'-'+pad(i+1),f=x=>x.date.startsWith(k),n=sum(db.incomes.filter(f)),o=sum(db.expenses.filter(f));return row(new Date(2020,i).toLocaleString('en',{month:'long'}),'In '+money(n)+' · Out '+money(o),money(n-o))}).join(''))},
+Route:()=>card('Weekly Route Budget',db.routeBudgets.map(r=>{const s=sum(db.routeExpenses.filter(e=>e.day===r.day));return row(r.day+' · '+r.name,'Spent '+money(s)+' of '+money(r.amount),btn('Edit',`route('${r.day}')`,'s'))+bar(s,r.amount)}).join(''))+entry('routeExpenses','Route Expense')+card('Records',list('routeExpenses',x=>x.day,'x')),
+Settings:()=>card('Budget Categories',db.budgets.map(b=>row(b.name,money(b.amount),btn('Delete',`del('budgets','${b.id}')`,'s r'))).join('')+inp('cn','text','Category')+inp('cb','number','Monthly budget')+btn('Add / Update','category()'))+
+card('Currency',sel('cur',['৳','$','₹'],db.settings.currency)+btn('Save',"db.settings.currency=$('cur').value;save()"))+
+card('Backup & Restore',btn('Download Backup','backup()')+'<input type="file" accept=".json" onchange="restore(this.files[0])">'+btn('Delete All Data',"if(confirm('Delete ALL data?')){db=blank();save()}",'r'))};
+const COL=['#2463eb','#0f9d6b','#dc3b3b','#f59e0b','#7c3aed','#06b6d4','#ec4899','#84cc16'];
+const pct=(c,p)=>p?((c-p)/p*100):(c?100:0);
+const chg=(c,p)=>{const v=pct(c,p);return `<em>${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}% vs last month</em>`};
+const kpi=(t,v,e='')=>`<div class="k"><small>${t}</small><b>${v}</b>${e}</div>`;
+function barChart(data){const W=360,H=200,mx=Math.max(1,...data.flatMap(d=>[d.a,d.b])),bw=11;
+let g='<defs><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f9d6b"/></linearGradient><linearGradient id="ge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc3b3b"/></linearGradient></defs>';
+[0,.5,1].forEach(t=>{const y=165-150*t;g+=`<line x1="6" x2="354" y1="${y}" y2="${y}" stroke="#e5eaf2" stroke-dasharray="3 3"/>`});
+data.forEach((d,i)=>{const x=10+i*29,h1=150*d.a/mx,h2=150*d.b/mx;
+g+=`<rect x="${x}" y="${165-h1}" width="${bw}" height="${h1}" rx="3" fill="url(#gi)"/><rect x="${x+bw+1}" y="${165-h2}" width="${bw}" height="${h2}" rx="3" fill="url(#ge)"/><text x="${x+bw}" y="182" font-size="8.5" text-anchor="middle" fill="#718096">${d.l}</text>`});
+return `<svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="lg"><span><i style="background:#0f9d6b"></i>Income</span><span><i style="background:#dc3b3b"></i>Expense</span></div>`}
+function donut(items){const t=items.reduce((s,x)=>s+x.v,0);if(!t)return '<small>No expense this month.</small>';
+let a=-Math.PI/2,g='';const R=76,r=48,cx=90,cy=90;
+items.forEach((x,i)=>{const d=2*Math.PI*x.v/t,b=a+d,L=d>Math.PI?1:0;
+if(items.length===1){g+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${COL[0]}" stroke-width="${R-r}"/>`}
+else g+=`<path d="M${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)}A${R} ${R} 0 ${L} 1 ${cx+R*Math.cos(b)} ${cy+R*Math.sin(b)}L${cx+r*Math.cos(b)} ${cy+r*Math.sin(b)}A${r} ${r} 0 ${L} 0 ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}Z" fill="${COL[i%8]}" stroke="#fff" stroke-width="2"/>`;a=b});
+return `<svg viewBox="0 0 180 180" style="max-width:230px;margin:auto">${g}<text x="90" y="86" font-size="9" text-anchor="middle" fill="#718096">Total</text><text x="90" y="101" font-size="12" text-anchor="middle" fill="#172337" font-weight="800">${money(t)}</text></svg><div class="lg">${items.map((x,i)=>`<span><i style="background:${COL[i%8]}"></i>${esc(x.n)} ${(100*x.v/t).toFixed(1)}%</span>`).join('')}</div>`}
+function lineChart(pts){const W=360,H=160,mx=Math.max(1,...pts),n=pts.length;
+const xy=pts.map((v,i)=>[10+i*(340/Math.max(1,n-1)),130-110*v/mx]);
+const line=xy.map(p=>p.join(',')).join(' '),area=`10,130 ${line} ${xy[n-1][0]},130`;
+return `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="la" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2463eb" stop-opacity=".35"/><stop offset="1" stop-color="#2463eb" stop-opacity="0"/></linearGradient></defs><line x1="10" x2="350" y1="130" y2="130" stroke="#e5eaf2"/><polygon points="${area}" fill="url(#la)"/><polyline fill="none" stroke="#2463eb" stroke-width="2.5" stroke-linejoin="round" points="${line}"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="#fff" stroke="#2463eb" stroke-width="1.5"/>`).join('')}<text x="10" y="148" font-size="9" fill="#718096">1</text><text x="350" y="148" font-size="9" text-anchor="end" fill="#718096">${n}</text></svg>`}
+views.Dashboard=()=>{
+const d=new Date(date+'T12:00'),y=d.getFullYear(),m=d.getMonth(),k=y+'-'+pad(m+1),pk=iso(new Date(y,m-1,1)).slice(0,7);
+const fm=p=>x=>x.date.startsWith(p);
+const ci=sum(db.incomes.filter(fm(k))),ce=sum(db.expenses.filter(fm(k))),pi=sum(db.incomes.filter(fm(pk))),pe=sum(db.expenses.filter(fm(pk)));
+const bal=ci-ce,sr=ci?(100*bal/ci).toFixed(1):0;
+const months=Array.from({length:12},(_,i)=>{const q=y+'-'+pad(i+1);return{l:new Date(2020,i).toLocaleString('en',{month:'short'}),a:sum(db.incomes.filter(fm(q))),b:sum(db.expenses.filter(fm(q)))}});
+const cats={};db.expenses.filter(fm(k)).forEach(x=>cats[x.category]=(cats[x.category]||0)+Number(x.amount||0));
+const items=Object.entries(cats).map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v);
+const dim=new Date(y,m+1,0).getDate(),daily=Array.from({length:dim},(_,i)=>sum(db.expenses.filter(x=>x.date===k+'-'+pad(i+1))));
+const rs=db.routeBudgets.map(r=>({r,s:sum(db.routeExpenses.filter(e=>e.day===r.day&&e.date.startsWith(k)))}));
+return card('Dashboard',`<input type="date" value="${date}" onchange="date=this.value||now();render()">`+`<div class="kp">${kpi('Income',money(ci),chg(ci,pi))}${kpi('Expense',money(ce),chg(ce,pe))}${kpi('Balance',money(bal),`<em>${bal>=0?'Surplus':'Deficit'}</em>`)}${kpi('Saving Rate',sr+'%',`<em>Prev ${pi?(100*(pi-pe)/pi).toFixed(1):0}%</em>`)}</div>`)+
+card('Income vs Expense · '+y,barChart(months))+
+card('Expense by Category (%)',donut(items))+
+card('Daily Expense · '+new Date(2020,m).toLocaleString('en',{month:'long'}),lineChart(daily))+
+card('Route Volume (this month)',rs.map(({r,s})=>{const mb=r.amount*4,p=mb?(100*s/mb).toFixed(0):0;return row(r.day+' · '+r.name,'Spent '+money(s)+' · '+p+'% of ~'+money(mb),`<b class="${s>mb?'x':'g'}">${p}%</b>`)+bar(s,mb)}).join(''))};
+function category(){const n=$('cn').value.trim(),v=+$('cb').value;if(!n||!(v>=0))return alert('Enter category and budget.');const b=db.budgets.find(b=>b.name===n);b?b.amount=v:db.budgets.push({id:uid(),name:n,amount:v});save()}
+function route(day){const r=db.routeBudgets.find(r=>r.day===day),n=prompt('Route name',r.name);if(n===null)return;const v=prompt('Daily budget',r.amount);if(v===null||!(+v>=0))return;r.name=n||r.name;r.amount=+v;save()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({data:db})],{type:'application/json'}));a.download='backup-'+now()+'.json';a.click()}
+async function restore(f){try{const o=JSON.parse(await f.text()),d=o.data||o;if(!Array.isArray(d.incomes)||!Array.isArray(d.expenses))throw 0;if(confirm('Replace current data?')){db={...blank(),...d};save()}}catch(e){alert('Invalid backup file.')}}
+const ICONS={Dashboard:'📊',Report:'📑',Income:'💰',Route:'🚚',Expense:'💸',Settings:'⚙️'};
+function render(){$('nav').innerHTML=Object.keys(ICONS).map(t=>`<button data-t="${t}" class="${t===tab?'on':''}" onclick="tab='${t}';edit=null;render();scrollTo(0,0)"><span class="ic">${ICONS[t]}</span>${t}</button>`).join('');$('app').innerHTML=views[tab]()}
+render();
+</script>
+<style>
+.warn{background:#c81e1e;color:#fff;border-radius:14px;padding:12px;margin-bottom:12px;font-weight:700;font-size:14px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.mg .b{margin:0;padding:9px 0}
+#gate{position:fixed;inset:0;z-index:20;background:#10233f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+</style>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+const KINDS=['incomes','expenses','routeExpenses'],FILE='miepro-drive-data.json';
+const MN=Array.from({length:12},(_,i)=>new Date(2020,i).toLocaleString('en',{month:'long'}));
+let token='',expires=0,busy=false,again=false,status='Google Drive যুক্ত নয়';
+const CID=()=>localStorage.getItem('miepro_cid')||'';
+const store=()=>localStorage.setItem('miepro_data',JSON.stringify(db));
+
+/* বাজেট সতর্কতা: নির্বাচিত মাস বা বছর */
+function over(prefix){const mult=prefix.length===4?12:1;
+return db.budgets.map(b=>({n:b.name,limit:b.amount*mult,s:sum(db.expenses.filter(e=>e.category===b.name&&e.date.startsWith(prefix)))})).filter(x=>x.s>x.limit)}
+const warnBox=(p,label)=>over(p).map(x=>`<div class="warn">⚠️ ${esc(label)}: ${esc(x.n)} বাজেটের চেয়ে ${money(x.s-x.limit)} বেশি খরচ</div>`).join('');
+
+const dash=views.Dashboard;
+views.Dashboard=()=>warnBox(date.slice(0,7),MN[+date.slice(5,7)-1]+' '+date.slice(0,4))+dash();
+
+function pickDate(y,m){date=y+'-'+pad(m)+'-01';render()}
+views.Report=()=>{
+const[a,b]=range(),f=x=>x.date>=a&&x.date<=b,y=+date.slice(0,4),m=+date.slice(5,7);
+const all=KINDS.flatMap(k=>db[k].map(x=>+x.date.slice(0,4))),cur=new Date().getFullYear();
+const first=Math.min(cur-5,y,...all),last=Math.max(cur,y,...all);
+const years=Array.from({length:last-first+1},(_,i)=>last-i);
+const ex=db.expenses.filter(f),cats={};ex.forEach(x=>cats[x.category]=(cats[x.category]||0)+Number(x.amount));
+const items=Object.entries(cats).map(([n,v])=>({n,v})).sort((p,q)=>q.v-p.v);
+const key=period==='yearly'?String(y):date.slice(0,7),label=period==='yearly'?String(y):MN[m-1]+' '+y;
+return warnBox(key,label)+
+card('রিপোর্ট',`<select onchange="pickDate(this.value,${m})">${years.map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select>
+<div class="mg">${MN.map((n,i)=>btn(n.slice(0,3),`period='monthly';pickDate(${y},${i+1})`,i+1===m?'':'s')).join('')}</div>
+<input type="date" value="${date}" onchange="date=this.value||now();render()">`+
+[['daily','দৈনিক'],['weekly','সাপ্তাহিক'],['monthly','মাসিক'],['yearly','বাৎসরিক']].map(([p,t])=>btn(t,`period='${p}';render()`,p===period?'':'s')).join('')+
+`<p><small>${a} থেকে ${b}</small></p>`+totals(f))+
+card('খাতভিত্তিক খরচ',(items.length?donut(items):'<small>এই সময়ে কোনো খরচ নেই।</small>')+items.map(c=>{const bg=db.budgets.find(x=>x.name===c.n),lim=bg&&(period==='monthly'?bg.amount:period==='yearly'?bg.amount*12:0),red=lim!==undefined&&lim!==0&&c.v>lim;
+return row(c.n,lim?'বাজেট '+money(lim):'',`<b class="x">${red?'⚠️ ':''}${money(c.v)}</b>`)+(lim?bar(c.v,lim):'')}).join(''))+
+card('১২ মাস · '+y,MN.map((n,i)=>{const k=y+'-'+pad(i+1),g=x=>x.date.startsWith(k),inc=sum(db.incomes.filter(g)),o=sum(db.expenses.filter(g));
+return row((over(k).length?'⚠️ ':'')+n,'আয় '+money(inc)+' · খরচ '+money(o),`<b class="${o>inc?'x':'g'}">${money(inc-o)}</b>`)}).join(''))+
+card('সব বছর',years.map(v=>{const g=x=>x.date.startsWith(v+'-'),inc=sum(db.incomes.filter(g)),o=sum(db.expenses.filter(g));
+return row(String(v),'আয় '+money(inc)+' · খরচ '+money(o),money(inc-o))}).join(''))+
+card('বিস্তারিত',[...db.incomes.filter(f).map(x=>({x,n:x.source,c:'g'})),...ex.map(x=>({x,n:x.category,c:'x'}))].sort((p,q)=>q.x.date.localeCompare(p.x.date)).map(({x,n,c})=>row(n,x.date+' '+(x.desc||'')+' '+(x.note||''),`<b class="${c}">${money(x.amount)}</b>`)).join('')||'<small>কোনো লেনদেন নেই।</small>')};
+
+/* Google Drive */
+function say(t){status=t;const e=$('st');if(e)e.textContent=t}
+async function api(url,opt={}){const r=await fetch('https://www.googleapis.com/'+url,{...opt,headers:{Authorization:'Bearer '+token,...opt.headers}});
+if(!r.ok)throw new Error(r.status);return r}
+async function sync(){
+if(!token||Date.now()>expires)return say('সংরক্ষিত হয়েছে ফোনে। Drive-এ পাঠাতে আবার Gmail লগইন করুন।');
+if(busy){again=true;return}busy=true;
+try{say('Drive-এ পাঠানো হচ্ছে…');
+const found=await(await api("drive/v3/files?q="+encodeURIComponent(`name='${FILE}' and trashed=false`)+"&fields=files(id)")).json();
+let id=found.files[0]?.id,cloud=id?await(await api(`drive/v3/files/${id}?alt=media`)).json():null;
+const archive=cloud?.archive||{};let merged=false;
+if(cloud&&db.syncedAt!==cloud.savedAt){const mine=db;db={...blank(),...cloud.data};
+[...KINDS,'savings','debts'].forEach(k=>(mine[k]||[]).forEach(x=>{if(!archive[k]?.[x.id])db[k].push(x)}));db.owner=mine.owner;db.trash={...db.trash,...mine.trash};merged=true}
+[...KINDS,'savings','debts'].forEach(k=>{archive[k]=archive[k]||{};db[k].forEach(x=>archive[k][x.id]=x)});
+const savedAt=new Date().toISOString();
+const body=JSON.stringify({savedAt,data:{...db,syncedAt:savedAt},archive});
+if(!id)id=(await(await api('drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FILE,mimeType:'application/json'})})).json()).id;
+await api(`upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});
+db.syncedAt=savedAt;store();say('✅ Drive-এ সংরক্ষিত: '+new Date().toLocaleString('bn-BD'));if(merged)render()}
+catch(e){say('❌ Drive-এ সংরক্ষণ হয়নি ('+e.message+')। ডেটা ফোনে আছে।')}
+busy=false;if(again){again=false;sync()}}
+
+function login(){
+if(!CID())return alert('আগে Settings-এ Google Client ID দিন।');
+if(!window.google)return alert('ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+google.accounts.oauth2.initTokenClient({client_id:CID(),scope:'email https://www.googleapis.com/auth/drive.file',callback:async r=>{
+if(!r.access_token)return say('লগইন হয়নি');
+token=r.access_token;expires=Date.now()+(r.expires_in-60)*1000;
+try{const u=await(await api('oauth2/v3/userinfo')).json();
+if(db.owner&&db.owner!==u.email){token='';return alert('এই ফোনের ডেটা '+db.owner+' এর। সেই Gmail দিয়ে লগইন করুন।')}
+db.owner=u.email;store();$('gate')?.remove();render();sync()}catch(e){say('❌ লগইন ব্যর্থ')}}}).requestAccessToken()}
+
+const oldSave=save;
+save=()=>{const before=db.lastOver||[];const k=now().slice(0,7),list=over(k).map(x=>k+x.n);
+const fresh=over(k).filter(x=>!before.includes(k+x.n));db.lastOver=list;oldSave();
+if(fresh.length)alert('⚠️ বিপদ সংকেত! বাজেট ছাড়িয়ে গেছে: '+fresh.map(x=>x.n).join(', '));sync()};
+
+const settings=views.Settings;
+views.Settings=()=>card('Gmail ও Google Drive',`<p><b>${esc(db.owner||'লগইন করা নেই')}</b></p><p><small id="st">${esc(status)}</small></p>`+inp('cid','text','Google OAuth Client ID',CID())+btn('ID সংরক্ষণ',"localStorage.setItem('miepro_cid',$('cid').value.trim());render()",'s')+btn('Gmail দিয়ে লগইন','login()'))+settings();
+
+render();
+</script>
+<style>
+nav{flex-wrap:wrap}nav button{flex:1 0 22%;padding:5px 0;gap:1px}nav button .ic{font-size:19px}body{padding-bottom:140px}
+nav button[data-t=History].on{background:#0e7490}nav button[data-t=Compare].on{background:#be185d}
+#lock{position:fixed;inset:0;z-index:30;background:#10233f;overflow:auto;padding:24px}#lock .c{max-width:380px;margin:6vh auto}
+.locked main,.locked nav{display:none}
+.m{font-size:12px;margin:3px 0}.m .bar{height:12px;margin:2px 0}
+</style>
+<script>
+/* History: যেকোনো তারিখ, মাস, সাল */
+let hm='day',hv=now(),cm=[iso(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)).slice(0,7),now().slice(0,7)],cy=[new Date().getFullYear()-1,new Date().getFullYear()];
+const yearList=()=>{const c=new Date().getFullYear(),a=KINDS.flatMap(k=>db[k].map(x=>+x.date.slice(0,4))),f=Math.min(c-5,...a),l=Math.max(c,...a);return Array.from({length:l-f+1},(_,i)=>String(l-i))};
+const has=p=>x=>x.date.startsWith(p);
+const byCat=p=>{const o={};db.expenses.filter(has(p)).forEach(x=>o[x.category]=(o[x.category]||0)+Number(x.amount));return o};
+function setH(m,v){if(v){hm=m;hv=v;render()}}
+views.History=()=>{const f=has(hv),items=Object.entries(byCat(hv)).map(([n,v])=>({n,v}));
+return card('Pick a date, month or year',`<small>Date</small><input type="date" value="${hm==='day'?hv:''}" onchange="setH('day',this.value)"><small>Month</small><input type="month" value="${hm==='month'?hv:''}" onchange="setH('month',this.value)"><small>Year</small><select onchange="setH('year',this.value)"><option value="">—</option>${yearList().map(y=>`<option ${hv===y?'selected':''}>${y}</option>`).join('')}</select>`)+
+card('Report: '+hv,totals(f))+card('Expense by Category',items.length?donut(items):'<small>No records yet.</small>')+
+card('All Records',KINDS.slice(0,2).flatMap(k=>db[k].filter(f).map(x=>row(k==='incomes'?x.source:x.category,x.date+' '+(x.desc||'')+' '+(x.note||''),`<b class="${k==='incomes'?'g':'x'}">${money(x.amount)}</b>`))).join('')||'<small>No records yet.</small>')};
+
+/* Compare: বাজেট বনাম খরচ */
+const monthBudget=k=>{const[y,m]=k.split('-').map(Number);let t=db.budgets.reduce((s,b)=>s+Number(b.amount),0);
+for(let d=1;d<=new Date(y,m,0).getDate();d++){const n=new Date(y,m-1,d).toLocaleString('en',{weekday:'long'}),r=db.routeBudgets.find(r=>r.day===n);if(r)t+=Number(r.amount)}return t};
+const budgetOf=p=>p.length===7?monthBudget(p):MN.reduce((s,_,i)=>s+monthBudget(p+'-'+pad(i+1)),0);
+const spent=p=>sum(db.expenses.filter(has(p)));
+const diff=(a,b)=>`${b>=a?'▲':'▼'} ${money(Math.abs(b-a))} (${a?Math.abs(100*(b-a)/a).toFixed(1)+'%':'—'})`;
+const hbar=(label,v,max,color)=>`<div class="m">${label}: <b>${money(v)}</b><div class="bar"><i style="width:${max?100*v/max:0}%;background:${color}"></i></div></div>`;
+function period2(a,b,la,lb){const v=[a,b].map(p=>({b:budgetOf(p),s:spent(p),i:sum(db.incomes.filter(has(p)))})),max=Math.max(1,...v.flatMap(x=>[x.b,x.s,x.i])),cols=[['#60a5fa','#f59e0b','#10b981'],['#1d4ed8','#ea580c','#047857']];
+const A=byCat(a),B=byCat(b),names=[...new Set([...Object.keys(A),...Object.keys(B)])],cmax=Math.max(1,...Object.values(A),...Object.values(B));
+return v.map((x,j)=>`<h2>${[la,lb][j]}</h2>`+hbar('Budget',x.b,max,cols[j][0])+hbar('Expense',x.s,max,x.s>x.b?'#dc2626':cols[j][1])+hbar('Income',x.i,max,cols[j][2])+`<div class="m">Budget used: <b class="${x.s>x.b?'x':'g'}">${x.b?(100*x.s/x.b).toFixed(1):0}%</b></div>`).join('')+
+`<div class="m">Expense change: <b>${diff(v[0].s,v[1].s)}</b></div><div class="m">Income change: <b>${diff(v[0].i,v[1].i)}</b></div><h2>Category comparison</h2>`+
+names.map(n=>`<div class="m"><b>${esc(n)}</b> ${diff(A[n]||0,B[n]||0)}${hbar(la,A[n]||0,cmax,'#8b5cf6')}${hbar(lb,B[n]||0,cmax,'#ec4899')}</div>`).join('')}
+const series=(keys,label)=>{const max=Math.max(1,...keys.flatMap(k=>[budgetOf(k),spent(k)]));return keys.map((k,i)=>{const b=budgetOf(k),s=spent(k);
+return `<div class="q"><b>${label(k)}</b>${hbar('Budget',b,max,'#2563eb')}${hbar('Expense',s,max,s>b?'#dc2626':COL[(i+3)%8])}<div class="m">${b?(100*s/b).toFixed(1):0}%${i?' · '+diff(spent(keys[i-1]),s):''}</div></div>`}).join('')};
+const mName=k=>MN[+k.slice(5)-1]+' '+k.slice(0,4);
+views.Compare=()=>{const ms=(i)=>`<input type="month" value="${cm[i]}" onchange="if(this.value){cm[${i}]=this.value;render()}">`,ys=i=>`<select onchange="cy[${i}]=+this.value;render()">${yearList().map(y=>`<option ${+y===cy[i]?'selected':''}>${y}</option>`).join('')}</select>`;
+return card('Month vs Month',ms(0)+ms(1)+period2(cm[0],cm[1],mName(cm[0]),mName(cm[1])))+
+card('Year vs Year',ys(0)+ys(1)+period2(String(cy[0]),String(cy[1]),String(cy[0]),String(cy[1])))+
+card('All months · '+cy[1],series(MN.map((_,i)=>cy[1]+'-'+pad(i+1)),mName))+card('All years',series(yearList().reverse(),k=>k))};
+ICONS.History='📅';ICONS.Compare='📈';
+
+/* ভাষা */
+let lang=localStorage.getItem('miepro_lang')||'bn';
+const P=`My Income & Expense Pro=আমার আয় ও ব্যয় প্রো;Dashboard=ড্যাশবোর্ড;Report=রিপোর্ট;Income vs Expense=আয় বনাম ব্যয়;Income=আয়;Route=রুট;Expense=খরচ;Settings=সেটিংস;History=ইতিহাস;Compare=তুলনা;Balance=অবশিষ্ট;Saving Rate=সঞ্চয়ের হার;Saving rate=সঞ্চয়ের হার;Surplus=উদ্বৃত্ত;Deficit=ঘাটতি;vs last month=গত মাসের তুলনায়;Prev=আগের;Add Income=আয় যোগ করুন;Add Expense=খরচ যোগ করুন;Add Route Expense=রুট খরচ যোগ করুন;Edit Expense=খরচ সম্পাদনা;Edit Route Expense=রুট খরচ সম্পাদনা;Edit=সম্পাদনা;Delete All Data=সব ডেটা মুছুন;Delete=মুছুন;Save=সংরক্ষণ;Clear=খালি করুন;Total=মোট;This Month Budget=এই মাসের বাজেট;Weekly Route Budget=সাপ্তাহিক রুট বাজেট;Route Volume=রুট ভলিউম;this month=এই মাস;Daily Expense=দৈনিক খরচ;Expense by Category=খাতভিত্তিক খরচ;Budget Categories=বাজেটের খাত;Add / Update=যোগ / আপডেট;Monthly budget=মাসিক বাজেট;Category comparison=খাতভিত্তিক তুলনা;Category=খাত;Currency=মুদ্রা;Backup & Restore=ব্যাকআপ ও রিস্টোর;Download Backup=ব্যাকআপ ডাউনলোড;Records=রেকর্ড;No records yet.=কোনো রেকর্ড নেই।;No expense this month.=কোনো খরচ নেই।;Over=বেশি;Left=বাকি;Spent=খরচ হয়েছে;Income source=আয়ের উৎস;Note=নোট;Salary=বেতন;Business Income=ব্যবসার আয়;Gift=উপহার;Freelance=ফ্রিল্যান্স;Other Income=অন্যান্য আয়;Shop Due=দোকান বাকি;House Rent=বাড়ি ভাড়া;Electricity Bill=বিদ্যুৎ বিল;Internet Bill=ইন্টারনেট বিল;Route Expense=রুট খরচ;Saturday=শনিবার;Sunday=রবিবার;Monday=সোমবার;Tuesday=মঙ্গলবার;Wednesday=বুধবার;Thursday=বৃহস্পতিবার;January=জানুয়ারি;February=ফেব্রুয়ারি;March=মার্চ;April=এপ্রিল;May=মে;June=জুন;July=জুলাই;August=আগস্ট;September=সেপ্টেম্বর;October=অক্টোবর;November=নভেম্বর;December=ডিসেম্বর;Jan=জানু;Feb=ফেব্রু;Mar=মার্চ;Apr=এপ্রি;Jun=জুন;Jul=জুল;Aug=আগ;Sep=সেপ্টে;Oct=অক্টো;Nov=নভে;Dec=ডিসে;Pick a date, month or year=তারিখ, মাস বা সাল বাছুন;Date=তারিখ;Month vs Month=মাসের সাথে মাস;Year vs Year=বছরের সাথে বছর;Month=মাস;Year=সাল;All Records=সব রেকর্ড;All months=সব মাস;All years=সব বছর;Budget used=বাজেট ব্যবহার;Budget=বাজেট;Expense change=খরচের পরিবর্তন;Income change=আয়ের পরিবর্তন;Language=ভাষা;Log out=লগআউট;Create account=নতুন একাউন্ট তৈরি;Log in=লগইন;Gmail or phone number=Gmail বা ফোন নম্বর;4-digit PIN again=৪ ডিজিট PIN আবার;4-digit PIN=৪ ডিজিট PIN;Forgot PIN=PIN ভুলে গেছি;Enter a valid Gmail or phone number.=সঠিক Gmail বা ফোন নম্বর দিন।;PIN must be 4 digits and match.=PIN ৪ ডিজিটের ও একই হতে হবে।;Wrong number or PIN.=নম্বর বা PIN ভুল।;Too many tries. Wait 30 seconds.=অনেকবার ভুল হয়েছে। ৩০ সেকেন্ড অপেক্ষা করুন।;Activity=লেনদেন;Weekly=সাপ্তাহিক;Daily=দৈনিক;Delete this item?=এটি মুছবেন?;Replace current data?=বর্তমান ডেটা বদলাবেন?;Delete ALL data?=সব ডেটা মুছবেন?;Route name=রুটের নাম;Daily budget=দৈনিক বাজেট;ID Save=ID সংরক্ষণ`;
+const EB=`Amount=টাকা;Description=বিবরণ;Year report=বাৎসরিক;Monthly=মাসিক;Category-wise expense=খাতভিত্তিক খরচ;Details=বিস্তারিত;12 months=১২ মাস;No transactions.=কোনো লেনদেন নেই।;No expense in this period.=এই সময়ে কোনো খরচ নেই।;until=থেকে;over budget=বাজেটের চেয়ে;spent extra=বেশি খরচ;Log in with Gmail=Gmail দিয়ে লগইন;Gmail & Google Drive=Gmail ও Google Drive;Not logged in=লগইন করা নেই;Save ID=ID সংরক্ষণ;Enter date.=তারিখ দিন।;Enter at least one amount.=অন্তত একটি ঘরে টাকা লিখুন।;Danger! Budget exceeded=বিপদ সংকেত! বাজেট ছাড়িয়ে গেছে;Google Drive not connected=Google Drive যুক্ত নয়;Saved on phone. Log in with Gmail again to send to Drive.=সংরক্ষিত হয়েছে ফোনে। Drive-এ পাঠাতে আবার Gmail লগইন করুন।;Sending to Drive…=Drive-এ পাঠানো হচ্ছে…;Saved to Drive=Drive-এ সংরক্ষিত;Not saved to Drive=Drive-এ সংরক্ষণ হয়নি;Data is on the phone.=ডেটা ফোনে আছে।;Add the Google Client ID in Settings first.=আগে Settings-এ Google Client ID দিন।;Check your internet and try again.=ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।;Login failed=লগইন ব্যর্থ;Not signed in=লগইন হয়নি;This phone's data belongs to=এই ফোনের ডেটা;. Log in with that Gmail.=এর। সেই Gmail দিয়ে লগইন করুন।;Enter date and a valid amount.=তারিখ ও সঠিক টাকার পরিমাণ দিন।;Enter income source.=আয়ের উৎস দিন।;Enter category and budget.=খাত ও বাজেট দিন।;Invalid backup file.=ব্যাকআপ ফাইলটি সঠিক নয়।`;
+const pairs=(P+';'+EB).split(';').map(s=>s.split('='));
+function tr(s){const i=lang==='bn'?0:1,map=new Map(pairs.map(p=>[p[i],p[1-i]]));
+const re=[...map.keys()].sort((a,b)=>b.length-a.length).map(k=>{const e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return /^[\x00-\x7f]+$/.test(k)?'(?<![A-Za-z])'+e+'(?![A-Za-z])':e}).join('|');
+return String(s).replace(new RegExp(re,'g'),m=>map.get(m))}
+function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(/SCRIPT|STYLE/.test(p.tagName))continue;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;n.textContent=tr(n.textContent)}
+root.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=tr(e.placeholder))}
+function setLang(l){lang=l;localStorage.setItem('miepro_lang',l);location.reload()}
+const langBtns=()=>btn('বাংলা',"setLang('bn')",lang==='bn'?'':'s')+btn('English',"setLang('en')",lang==='en'?'':'s');
+['alert','confirm','prompt'].forEach(k=>{const o=window[k].bind(window);window[k]=(m,...r)=>o(tr(m),...r)});
+
+/* একাউন্ট ও PIN */
+const acct=()=>JSON.parse(localStorage.getItem('miepro_acct')||'null');
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+let tries=0,wait=0;
+function lock(reset){if(!reset&&acct()&&localStorage.getItem('miepro_auto')===String(acct().h))return;$('lock')?.remove();document.body.classList.add('locked');const make=reset||!acct();
+const f=(id,type,ph)=>`<input id="${id}" type="${type}" placeholder="${ph}" ${type==='password'?'inputmode="numeric" maxlength="4"':''}>`;
+document.body.insertAdjacentHTML('beforeend',`<div id="lock"><div class="c"><h2>${make?'Create account':'Log in'}</h2>${f('uid','text','Gmail or phone number')}${f('pin','password','4-digit PIN')}${make?f('pin2','password','4-digit PIN again')+btn('Create account','signup()'):btn('Log in','signin()')+(db.owner&&CID()?btn('Forgot PIN','forgot()','s'):'')}<p>${langBtns()}</p></div></div>`);translate($('lock'))}
+const unlock=()=>{$('lock').remove();document.body.classList.remove('locked')};
+const clean=v=>v.trim().toLowerCase().replace(/[\s-]/g,'');
+const remember=()=>localStorage.setItem('miepro_auto',String(acct().h));
+window.logout=()=>{localStorage.removeItem('miepro_auto');lock()};
+function signup(){const u=clean($('uid').value),p=$('pin').value;
+if(!/^[^@]+@gmail\.com$|^\+?\d{11,14}$/.test(u))return alert('Enter a valid Gmail or phone number.');
+if(!/^\d{4}$/.test(p)||p!==$('pin2').value)return alert('PIN must be 4 digits and match.');
+localStorage.setItem('miepro_acct',JSON.stringify({u,h:hash(u+p)}));remember();unlock()}
+function signin(){if(Date.now()<wait)return alert('Too many tries. Wait 30 seconds.');const u=clean($('uid').value);
+if(hash(u+$('pin').value)===acct().h){tries=0;remember();return unlock()}
+if(++tries>=5){wait=Date.now()+30000;tries=0}alert('Wrong number or PIN.')}
+function forgot(){if(!window.google)return;google.accounts.oauth2.initTokenClient({client_id:CID(),scope:'email',prompt:'select_account',callback:async r=>{const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}})).json();if(u.email===db.owner)lock(true)}}).requestAccessToken()}
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>60000&&!$('lock'))lock()});
+
+const set2=views.Settings;
+views.Settings=()=>card('Language',langBtns())+set2()+card('Log out',btn('Log out','logout()','r'));
+const oldRender=render;render=()=>{oldRender();translate($('app'));translate($('nav'))};
+const oldSay=say;say=t=>oldSay(tr(t));
+translate(document.querySelector('header'));render();lock();
+</script>
+<style>
+.tb{display:flex;gap:4px;background:#e2e8f3;border-radius:14px;padding:4px;margin-bottom:12px}
+.tb button{flex:1;border:0;border-radius:11px;padding:11px 4px;background:transparent;font-weight:800;color:#4b5a70}
+.tb button.on{background:linear-gradient(135deg,#0e7490,#2463eb);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.two input{min-width:0;padding:11px 4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal small{font-size:10px;color:#718096;overflow:hidden}
+.cal button,.pk button{border:1px solid #d9e1ec;background:#f8fafd;border-radius:10px;padding:9px 0;font-weight:700;color:#172337}
+.cal button.has{background:#dcfce7;border-color:#10b981}
+.cal button.on,.pk button.on{background:#2463eb;border-color:#2463eb;color:#fff}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pk small{display:block;font-size:10px;font-weight:600}
+.sc{overflow-x:auto}.tw{overflow-x:auto}
+.tw table{width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap}
+.tw th,.tw td{padding:7px 6px;border-bottom:1px solid #e5eaf2;text-align:right}
+.tw th{background:#eaf0fa;color:#24436c}
+.tw th:first-child,.tw td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700}
+.tw th:first-child{background:#eaf0fa}
+</style>
+<script>
+/* ইতিহাস ও তুলনা: ট্যাব বার, ক্যালেন্ডার ও গ্রাফ */
+(function(){
+const L=(bn,en)=>lang==='bn'?bn:en;
+const C={b:'#2563eb',e:'#f59e0b',i:'#10b981',o:'#dc2626'};
+let ct='month',vy=+now().slice(0,4),vm=+now().slice(5,7);
+const M=i=>tr(MN[i]);
+const label=p=>p.length===4?p:p.length===7?M(+p.slice(5)-1)+' '+p.slice(0,4):+p.slice(8)+' '+M(+p.slice(5,7)-1)+' '+p.slice(0,4);
+const days=(y,m)=>new Date(y,m,0).getDate();
+/* বাজেট: খাত + রুট */
+const routeB=p=>{if(p.length===4)return MN.reduce((s,_,i)=>s+routeB(p+'-'+pad(i+1)),0);
+const one=d=>{const n=new Date(d+'T12:00').toLocaleString('en',{weekday:'long'}),r=db.routeBudgets.find(r=>r.day===n);return r?Number(r.amount):0};
+if(p.length===10)return one(p);
+const[y,m]=p.split('-').map(Number);let t=0;for(let d=1;d<=days(y,m);d++)t+=one(p+'-'+pad(d));return t};
+const share=p=>p.length===4?12:p.length===7?1:1/days(+p.slice(0,4),+p.slice(5,7));
+const catB=(n,p)=>n==='Route Expense'?routeB(p):(Number(db.budgets.find(b=>b.name===n)?.amount)||0)*share(p);
+const stat=p=>{const b=db.budgets.reduce((s,x)=>s+Number(x.amount),0)*share(p)+routeB(p),e=spent(p),i=sum(db.incomes.filter(has(p)));return{p,b,e,i,bal:i-e,u:b?100*e/b:0}};
+const pc=v=>v.toFixed(1)+'%';
+const short=v=>v>=1e5?(v/1e5).toFixed(1)+L('লা','L'):v>=1e3?(v/1e3).toFixed(1)+L('হা','k'):String(Math.round(v));
+const change=(a,b,good)=>{const d=b-a;if(!d)return '—';const c=(d>0)===(good==='up')?'g':'x';return `<span class="${c}">${d>0?'▲':'▼'} ${money(Math.abs(d))}${a?' ('+pc(Math.abs(100*d/a))+')':''}</span>`};
+/* কলাম গ্রাফ: বাজেট, খরচ, আয় */
+function chart(list,names){const gw=74,W=Math.max(340,list.length*gw+16),H=230,base=196,mx=Math.max(1,...list.flatMap(s=>[s.b,s.e,s.i])),off=(W-list.length*gw)/2;
+let g=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="#cbd5e1"/>`;
+list.forEach((s,k)=>{const x=off+k*gw+7;
+[[s.b,C.b],[s.e,s.e>s.b?C.o:C.e],[s.i,C.i]].forEach(([v,c],j)=>{const h=140*v/mx,bx=x+j*21;
+g+=`<rect x="${bx}" y="${base-h}" width="18" height="${h}" rx="3" fill="${c}"/>`;
+if(v)g+=`<text transform="translate(${bx+12} ${base-h-4}) rotate(-90)" font-size="9" fill="#475569">${db.settings.currency}${short(v)}</text>`});
+g+=`<text x="${x+30}" y="210" font-size="10" text-anchor="middle" font-weight="700" fill="#172337">${names[k]}</text><text x="${x+30}" y="224" font-size="9.5" text-anchor="middle" fill="${s.u>100?C.o:'#0f766e'}">${pc(s.u)}</text>`});
+return `<div class="sc"><svg viewBox="0 0 ${W} ${H}" style="width:${list.length>5?W+'px':'100%'};max-width:none">${g}</svg></div><div class="lg"><span><i style="background:${C.b}"></i>${L('বাজেট','Budget')}</span><span><i style="background:${C.e}"></i>${L('খরচ','Expense')}</span><span><i style="background:${C.o}"></i>${L('বাজেটের বেশি খরচ','Over budget')}</span><span><i style="background:${C.i}"></i>${L('আয়','Income')}</span></div><small>${L('নিচের % = বাজেটের কত অংশ খরচ হয়েছে','% below = share of budget used')}</small>`}
+const table=(head,rows)=>`<div class="tw"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const tabs=(cur,items,fn)=>`<div class="tb">${items.map(([k,t])=>`<button class="${k===cur?'on':''}" onclick="${fn}('${k}')">${t}</button>`).join('')}</div>`;
+const pickY=()=>`<select onchange="hsY(this.value)">${yearList().map(y=>`<option ${+y===vy?'selected':''}>${y}</option>`).join('')}</select>`;
+window.hsTab=k=>{hm=k;hv=k==='year'?String(vy):k==='month'?vy+'-'+pad(vm):vy+'-'+pad(vm)+'-'+pad(Math.min(+now().slice(8),days(vy,vm)));render()};
+window.hsPick=v=>{hv=v;vy=+v.slice(0,4);if(v.length>4)vm=+v.slice(5,7);render()};
+window.hsY=v=>{vy=+v;hsTab(hm)};
+window.hsM=v=>{vm=+v;hsTab('day')};
+window.cpTab=k=>{ct=k;render()};
+
+views.History=()=>{let pick='';
+if(hm==='day'){const lead=(new Date(vy,vm-1,1).getDay()+1)%7,wd=L('শনি রবি সোম মঙ্গল বুধ বৃহঃ শুক্র','Sat Sun Mon Tue Wed Thu Fri').split(' ');
+pick=`<div class="two">${pickY()}<select onchange="hsM(this.value)">${MN.map((_,i)=>`<option value="${i+1}" ${i+1===vm?'selected':''}>${MN[i]}</option>`).join('')}</select></div><div class="cal">${wd.map(w=>`<small>${w}</small>`).join('')}${'<span></span>'.repeat(lead)}${Array.from({length:days(vy,vm)},(_,i)=>{const d=vy+'-'+pad(vm)+'-'+pad(i+1),h=KINDS.some(k=>db[k].some(x=>x.date===d));return `<button class="${d===hv?'on':h?'has':''}" onclick="hsPick('${d}')">${i+1}</button>`}).join('')}</div><small>${L('সবুজ তারিখে হিসাব আছে','Green dates have records')}</small>`}
+else if(hm==='month')pick=pickY()+`<div class="pk">${MN.map((n,i)=>{const k=vy+'-'+pad(i+1);return `<button class="${k===hv?'on':''}" onclick="hsPick('${k}')">${n}<small>${money(spent(k))}</small></button>`}).join('')}</div>`;
+else pick=`<div class="pk">${yearList().map(y=>`<button class="${y===hv?'on':''}" onclick="hsPick('${y}')">${y}<small>${money(spent(y))}</small></button>`).join('')}</div>`;
+const s=stat(hv),f=has(hv),cats=byCat(hv),items=Object.entries(cats).map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v);
+const names=[...new Set([...db.budgets.map(b=>b.name),'Route Expense',...Object.keys(cats)])];
+const recs=[...db.incomes.filter(f).map(x=>({x,n:x.source,c:'g'})),...db.expenses.filter(f).map(x=>({x,n:x.category,c:'x'}))].sort((a,b)=>b.x.date.localeCompare(a.x.date));
+return tabs(hm,[['day',L('তারিখ','Date')],['month',L('মাস','Month')],['year',L('সাল','Year')]],'hsTab')+
+card(L('বাছাই করুন','Choose'),pick)+
+card(L('রিপোর্ট','Report')+': '+label(hv),`<div class="kp">${kpi(L('আয়','Income'),money(s.i))}${kpi(L('খরচ','Expense'),money(s.e))}${kpi(L('অবশিষ্ট','Balance'),money(s.bal))}${kpi(L('বাজেট','Budget'),money(s.b),`<em>${pc(s.u)} ${L('খরচ হয়েছে','used')}</em>`)}</div>`+(hm==='day'?`<small>${L('দিনের বাজেট = মাসিক খাতের দৈনিক গড় + ঐ দিনের রুট বাজেট','Day budget = daily share of monthly categories + that day’s route budget')}</small>`:''))+
+card(L('গ্রাফ','Chart'),chart([s],[label(hv)]))+
+card(L('খাতভিত্তিক খরচ (৳ ও %)','Expense by category (amount and %)'),(items.length?donut(items):`<small>${L('এই সময়ে কোনো খরচ নেই।','No expense in this period.')}</small>`)+table([L('খাত','Category'),L('বাজেট','Budget'),L('খরচ','Expense'),'%'],names.map(n=>{const b=catB(n,hv),v=cats[n]||0;return[esc(n),money(b),money(v),b?`<span class="${v>b?'x':'g'}">${pc(100*v/b)}</span>`:'—']})))+
+card(L('সব লেনদেন','All transactions'),recs.map(({x,n,c})=>row(n,x.date+' '+(x.desc||'')+' '+(x.note||''),`<b class="${c}">${money(x.amount)}</b>`)).join('')||`<small>${L('কোনো রেকর্ড নেই।','No records yet.')}</small>`)};
+
+function two(a,b){const A=stat(a),B=stat(b),ca=byCat(a),cb=byCat(b),names=[...new Set([...db.budgets.map(x=>x.name),'Route Expense',...Object.keys(ca),...Object.keys(cb)])],mx=Math.max(1,...Object.values(ca),...Object.values(cb));
+return chart([A,B],[label(a),label(b)])+
+table([L('বিষয়','Item'),label(a),label(b),L('পরিবর্তন','Change')],[
+[L('বাজেট','Budget'),money(A.b),money(B.b),change(A.b,B.b,'up')],
+[L('খরচ','Expense'),money(A.e),money(B.e),change(A.e,B.e,'down')],
+[L('আয়','Income'),money(A.i),money(B.i),change(A.i,B.i,'up')],
+[L('অবশিষ্ট','Balance'),money(A.bal),money(B.bal),change(A.bal,B.bal,'up')],
+[L('বাজেট ব্যবহার','Budget used'),pc(A.u),pc(B.u),(B.u-A.u).toFixed(1)+'%']])+
+`<h2 style="margin-top:14px">${L('খাতভিত্তিক তুলনা','Category comparison')}</h2>`+
+names.map(n=>{const x=ca[n]||0,y=cb[n]||0;return `<div style="padding:8px 0;border-bottom:1px solid #e5eaf2;font-size:14px"><b>${esc(n)}</b> ${change(x,y,'down')}${[[a,x,'#8b5cf6'],[b,y,'#ec4899']].map(([p,v,c])=>{const lim=catB(n,p);return `<div class="m">${label(p)}: <b>${money(v)}</b> / ${money(lim)} (${lim?pc(100*v/lim):'—'})<div class="bar"><i style="width:${100*v/mx}%;background:${c}"></i></div></div>`}).join('')}</div>`}).join('')}
+/* prev: আগের মাস বা আগের বছর */
+const prev=p=>p.length===4?String(p-1):iso(new Date(+p.slice(0,4),+p.slice(5)-2,1)).slice(0,7);
+const detail=keys=>table([L('সময়','Period'),L('বাজেট','Budget'),L('খরচ','Expense'),L('ব্যবহার %','Used %'),L('বাকি / বেশি','Left / Over'),L('আয়','Income'),L('আগের তুলনায় খরচ','Expense vs previous')],keys.map(k=>{const s=stat(k);return[label(k),money(s.b),money(s.e),`<span class="${s.u>100?'x':'g'}">${pc(s.u)}</span>`,`<span class="${s.e>s.b?'x':'g'}">${s.e>s.b?L('বেশি','Over'):L('বাকি','Left')} ${money(Math.abs(s.b-s.e))}</span>`,money(s.i),change(spent(prev(k)),s.e,'down')]}));
+
+views.Compare=()=>{const t=tabs(ct,[['month',L('মাসের তুলনা','Month comparison')],['year',L('বাৎসরিক তুলনা','Yearly comparison')]],'cpTab');
+if(ct==='month'){const y=cm[1].slice(0,4),keys=MN.map((_,i)=>y+'-'+pad(i+1));
+const ms=i=>`<input type="month" value="${cm[i]}" onchange="if(this.value){cm[${i}]=this.value;render()}">`;
+return t+card(L('দুই মাস বাছুন','Pick two months'),`<div class="two">${ms(0)}${ms(1)}</div>`+two(cm[0],cm[1]))+
+card(L('১২ মাসের গ্রাফ','12-month chart')+' · '+y,chart(keys.map(stat),keys.map((_,i)=>M(i))))+card(L('মাসভিত্তিক বিস্তারিত','Month-by-month details')+' · '+y,detail(keys))}
+const ys=i=>`<select onchange="cy[${i}]=+this.value;render()">${yearList().map(y=>`<option ${+y===cy[i]?'selected':''}>${y}</option>`).join('')}</select>`,all=yearList().reverse();
+return t+card(L('দুই বছর বাছুন','Pick two years'),`<div class="two">${ys(0)}${ys(1)}</div>`+two(String(cy[0]),String(cy[1])))+
+card(L('সব বছরের গ্রাফ','All-years chart'),chart(all.map(stat),all))+card(L('বছরভিত্তিক বিস্তারিত','Year-by-year details'),detail(all))};
+hm='day';
+})();
+</script>
+<script>
+/* মাসের তথ্য এক ক্লিকে মুছুন ও ফিরিয়ে আনুন */
+(function(){
+const L=(bn,en)=>lang==='bn'?bn:en;
+let pm=now().slice(0,7);
+const name=k=>tr(MN[+k.slice(5)-1])+' '+k.slice(0,4);
+const count=k=>KINDS.reduce((s,t)=>s+db[t].filter(x=>x.date.startsWith(k)).length,0);
+const binned=k=>KINDS.reduce((s,t)=>s+(db.trash?.[k]?.[t]?.length||0),0);
+window.monthDelete=k=>{if(!count(k))return alert(L('এই মাসে কোনো তথ্য নেই।','There is no data in this month.'));
+db.trash=db.trash||{};const bin=db.trash[k]=db.trash[k]||{};
+KINDS.forEach(t=>{const gone=db[t].filter(x=>x.date.startsWith(k));bin[t]=(bin[t]||[]).filter(x=>!gone.some(g=>g.id===x.id)).concat(gone);db[t]=db[t].filter(x=>!x.date.startsWith(k))});
+save()};
+window.monthRecover=k=>{const bin=db.trash?.[k];if(!bin)return alert(L('ফিরিয়ে আনার মতো কিছু নেই।','Nothing to recover.'));
+KINDS.forEach(t=>(bin[t]||[]).forEach(x=>{if(!db[t].some(y=>y.id===x.id))db[t].push(x)}));
+delete db.trash[k];save()};
+window.monthPick=k=>{if(k){pm=k;render()}};
+const box=(k,picker)=>card(L('মাস ডিলিট ও রিকভারি','Delete and recover a month')+' · '+name(k),
+(picker?`<input type="month" value="${k}" onchange="monthPick(this.value)">`:'')+
+`<p><small>${L('বর্তমান রেকর্ড','Current records')}: <b>${count(k)}</b> · ${L('মুছে রাখা রেকর্ড','Deleted records')}: <b>${binned(k)}</b></small></p>`+
+btn('🗑️ '+L('এই মাস ডিলিট','Delete this month'),`monthDelete('${k}')`,'r')+btn('♻️ '+L('রিকভারি','Recover'),`monthRecover('${k}')`));
+const oldSet=views.Settings;
+views.Settings=()=>{const list=Object.keys(db.trash||{}).sort().reverse();
+return box(pm,true)+(list.length?card(L('মুছে রাখা মাস','Deleted months'),list.map(k=>row(name(k),binned(k)+' '+L('টি রেকর্ড','records'),btn('♻️ '+L('রিকভারি','Recover'),`monthRecover('${k}')`,'s'))).join('')):'')+oldSet()};
+const oldHis=views.History;
+views.History=()=>{const h=oldHis();if(hm!=='month')return h;
+const i=h.indexOf('<div class="c">',h.indexOf('<div class="c">')+1);return h.slice(0,i)+box(hv,false)+h.slice(i)};
+})();
+</script>
+<style>
+nav button{flex-basis:18%}nav button[data-t=Savings].on{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+#lock.cover{display:flex;flex-direction:column;justify-content:flex-end;background:#000}
+#lock.cover .bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.55);transform:scale(1.1)}
+#lock.cover .fg{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
+#lock.cover .c{position:relative;width:100%;margin:auto auto 0;opacity:.93}
+.sv{width:100%;border-collapse:collapse;font-size:12px}.sv td,.sv th{padding:6px 3px;border-bottom:1px solid #e5eaf2;text-align:right}.sv td:first-child,.sv th:first-child{text-align:left}
+</style>
+<script>
+/* লগইন কভার ছবি ও মাসিক সঞ্চয় */
+(function(){
+const L=(bn,en)=>lang==='bn'?bn:en,KEY='miepro_cover';
+pairs.push(['Savings','সঞ্চয়']);
+const st=ICONS.Settings;delete ICONS.Settings;ICONS.Savings='🏦';ICONS.Settings=st;
+function paint(){const el=$('lock'),src=localStorage.getItem(KEY);if(!el||!src||el.classList.contains('cover'))return;
+el.classList.add('cover');el.insertAdjacentHTML('afterbegin',`<img class="bg" src="${src}" alt=""><img class="fg" src="${src}" alt="">`)}
+const oldLock=lock;lock=r=>{oldLock(r);paint()};
+window.setCover=f=>{if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+try{localStorage.setItem(KEY,c.toDataURL('image/jpeg',.82));render()}catch(e){alert(L('ছবিটি রাখার জায়গা নেই। ছোট ছবি দিন।','Not enough storage. Use a smaller photo.'))}};
+img.onerror=()=>alert(L('ছবিটি খোলা যায়নি।','Could not open the photo.'));img.src=url};
+window.removeCover=()=>{localStorage.removeItem(KEY);render()};
+const oldSet=views.Settings;
+views.Settings=()=>{const src=localStorage.getItem(KEY);return card(L('লগইন কভার ছবি','Login cover photo'),
+(src?`<img src="${src}" alt="" style="width:100%;max-height:220px;object-fit:contain">`:'')+
+`<input type="file" accept="image/*" onchange="setCover(this.files[0])">`+(src?btn(L('ছবি মুছুন','Remove photo'),'removeCover()','r'):''))+oldSet()};
+
+let yr=now().slice(0,4);
+const grand=(v,t)=>(t?(100*v/t).toFixed(1):0)+'%';
+window.savYear=y=>{yr=y;render()};
+window.savAdd=()=>{const m=$('sm').value,a=+$('sa').value;if(!m||!(a>0))return alert(L('মাস ও সঠিক টাকার পরিমাণ দিন।','Enter a month and a valid amount.'));
+const o=db.savings.find(x=>x.id===edit),x={id:o?o.id:uid(),month:m,date:m+'-01',amount:a,note:$('sn').value.trim()};
+o?Object.assign(o,x):db.savings.push(x);yr=m.slice(0,4);save()};
+const mname=m=>tr(MN[+m.slice(5,7)-1])+' '+m.slice(0,4);
+function chart(v,fmt,line){const mx=Math.max(1,...v),pt=(x,i)=>[18+i*30,160-130*x/mx];
+let g=line?`<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="${v.map(pt).join(' ')}"/>`:'';
+v.forEach((x,i)=>{const[px,py]=pt(x,i);g+=line?`<circle cx="${px}" cy="${py}" r="3" fill="#0f766e"/>`:`<rect x="${px-10}" y="${py}" width="20" height="${160-py}" rx="3" fill="#14b8a6"/>`;
+if(x&&!line)g+=`<text x="${px}" y="${py-4}" font-size="8" text-anchor="middle" fill="#172337">${fmt(x)}</text>`;
+g+=`<text x="${px}" y="175" font-size="8.5" text-anchor="middle" fill="#718096">${tr(MN[i]).slice(0,3)}</text>`});
+return `<svg viewBox="0 0 366 182">${g}</svg>`}
+views.Savings=()=>{const all=db.savings,total=sum(all),cur=all.filter(x=>x.month.startsWith(yr)),yt=sum(cur);
+const by=MN.map((_,i)=>sum(cur.filter(x=>+x.month.slice(5)===i+1)));
+const before=sum(all.filter(x=>x.month<yr));let run=before;const cum=by.map(v=>run+=v);
+const months=[...new Set(cur.map(x=>x.month))].sort();
+const e=all.find(x=>x.id===edit)||{month:now().slice(0,7),amount:'',note:''};
+const cm0=now().slice(0,7);
+const calc=m=>{const inc=sum(db.incomes.filter(has(m))),exp=sum(db.expenses.filter(has(m))),dep=sum(all.filter(x=>x.month===m));return{m,inc,exp,dep,left:Math.max(0,Math.round((inc-exp-dep)*100)/100)}};
+const inMonths=[...new Set(db.incomes.map(x=>x.date.slice(0,7)))].sort().reverse();
+const done=inMonths.filter(m=>m<cm0).map(calc),lt=done.reduce((t,x)=>t+x.left,0),ly=done.filter(x=>x.m.startsWith(yr)),lyt=ly.reduce((t,x)=>t+x.left,0),run0=calc(cm0);
+const lrows=ly.map(x=>`<tr><td>${mname(x.m)}</td><td>${money(x.inc)}</td><td>${money(x.exp)}</td><td>${money(x.dep)}</td><td><b class="g">${money(x.left)}</b></td></tr>`).join('');
+const years=[...new Set([now().slice(0,4),yr,...inMonths.map(m=>m.slice(0,4)),...all.map(x=>x.month.slice(0,4))])].sort().reverse();
+let acc=before,prev=null;
+const rows=months.map(m=>{const v=sum(cur.filter(x=>x.month===m)),inc=sum(db.incomes.filter(has(m)));acc+=v;
+const ch=prev?((v-prev)/prev*100).toFixed(1)+'%':'—';prev=v;
+return `<tr><td>${mname(m)}</td><td>${money(v)}</td><td>${(100*v/yt).toFixed(1)}%</td><td>${inc?(100*v/inc).toFixed(1)+'%':'—'}</td><td>${ch}</td><td>${money(acc)}</td></tr>`}).join('');
+return card(L('সঞ্চয় জমা করুন','Add savings'),`<input id="sm" type="month" value="${e.month}">`+inp('sa','number',L('টাকা','Amount'),e.amount)+inp('sn','text',L('নোট','Note'),e.note)+btn(L('জমা রাখুন','Save'),'savAdd()'))+
+card(L('মাসিক সঞ্চয় (নিজে জমা)','Monthly deposits'),row(L('সর্বমোট','All time'),all.length+L(' টি জমা',' deposits'),`<b class="g">${money(total)}</b>`)+row(L('এই বছর','This year'),yr,`<b>${money(yt)}</b>`)+row(L('মাসিক গড়','Monthly average'),months.length+L(' মাস',' months'),`<b>${money(months.length?yt/months.length:0)}</b>`))+
+card(L('বছর','Year'),`<select onchange="savYear(this.value)">${years.map(y=>`<option ${y===yr?'selected':''}>${y}</option>`).join('')}</select>`)+
+card(L('মাসভিত্তিক জমা (ভলিউম)','Monthly volume'),chart(by,x=>x>=1000?+(x/1000).toFixed(1)+'k':x))+
+card(L('ক্রমবর্ধমান মোট সঞ্চয়','Running total'),chart(cum,x=>x,true))+
+card(L('মাসভিত্তিক অংশ %','Share by month %'),yt?months.map(m=>{const v=sum(cur.filter(x=>x.month===m));return `<small>${mname(m)}: ${(100*v/yt).toFixed(1)}%</small>`+bar(v,yt)}).join(''):'<small>'+L('এখনো কোনো জমা নেই।','No deposits yet.')+'</small>')+
+card(L('সঞ্চয় রিপোর্ট','Savings report'),rows?`<div style="overflow-x:auto"><table class="sv"><tr><th>${L('মাস','Month')}</th><th>${L('জমা','Saved')}</th><th>${L('অংশ','Share')}</th><th>${L('আয়ের %','Of income')}</th><th>${L('পরিবর্তন','Change')}</th><th>${L('মোট','Total')}</th></tr>${rows}</table></div>`:'<small>'+L('এখনো কোনো জমা নেই।','No deposits yet.')+'</small>')+
+card(L('সব জমার তালিকা','All deposits'),cur.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(x=>row(mname(x.month),x.note,`<b class="g">${money(x.amount)}</b><br>${btn('Edit',`edit='${x.id}';render();scrollTo(0,0)`,'s')}${btn('Delete',`del('savings','${x.id}')`,'s r')}`)).join('')||'<small>—</small>')+
+card(L('Income এর অবশিষ্ট থেকে সঞ্চয়','Savings from leftover income'),
+(lrows?`<div style="overflow-x:auto"><table class="sv"><tr><th>${L('মাস','Month')}</th><th>${L('আয়','Income')}</th><th>${L('খরচ','Expense')}</th><th>${L('নিজে জমা','Deposited')}</th><th>${L('অবশিষ্ট সঞ্চয়','Leftover saved')}</th></tr>${lrows}</table></div>`+chart(MN.map((_,i)=>ly.filter(x=>+x.m.slice(5)===i+1).reduce((t,x)=>t+x.left,0)),v=>v>=1000?+(v/1000).toFixed(1)+'k':v):'<small>'+L('শেষ হওয়া কোনো মাসের তথ্য নেই।','No completed month yet.')+'</small>')+
+`<p><small>${L('চলতি মাসের অবশিষ্ট (মাস শেষে যোগ হবে)','This month so far (added when the month ends)')}: <b>${money(run0.left)}</b></small></p>`)+
+card(L('সবশেষে মোট সঞ্চয়','Grand total savings'),
+row(L('মাসিক সঞ্চয় (নিজে জমা)','Monthly deposits'),grand(total,total+lt),`<b>${money(total)}</b>`)+
+row(L('Income এর অবশিষ্ট থেকে','From leftover income'),grand(lt,total+lt),`<b>${money(lt)}</b>`)+
+row(L('সর্বমোট','All time'),'',`<b class="g">${money(total+lt)}</b>`)+
+row(L('এই বছর','This year'),yr,`<b>${money(yt+lyt)}</b>`))};
+render();paint();
+})();
+</script>
+<style>nav button[data-t=Debt].on{background:linear-gradient(135deg,#9f1239,#e11d48)}</style>
+<script>
+/* ঋণ পরিশোধ: প্রতিটি পরিশোধ একটি খরচ হিসেবে থাকে (debtId সহ) */
+(function(){
+const L=(bn,en)=>lang==='bn'?bn:en;
+pairs.push(['Debt Payment','ঋণ পরিশোধ'],['Debt','ঋণ']);
+const st=ICONS.Settings;delete ICONS.Settings;ICONS.Debt='🤝';ICONS.Settings=st;
+let who='';
+const pays=id=>db.expenses.filter(x=>x.debtId&&(id?x.debtId===id:db.debts.some(d=>d.id===x.debtId)));
+const pct=(v,t)=>(t?100*v/t:0).toFixed(1)+'%';
+const due=d=>Math.max(0,Math.round((d.amount-sum(pays(d.id)))*100)/100);
+const mname=m=>tr(MN[+m.slice(5,7)-1])+' '+m.slice(0,4);
+const totalsD=()=>{const total=sum(db.debts),paid=sum(pays()),left=db.debts.reduce((t,d)=>t+due(d),0);return{total,paid,left}};
+const summary=()=>{const{total,paid,left}=totalsD();return row(L('মোট পাবে','Total owed'),'',`<b>${money(total)}</b>`)+row(L('পরিশোধ করেছি','Paid so far'),pct(paid,total),`<b class="g">${money(paid)}</b>`)+row(L('বাকি আছে','Remaining'),pct(left,total),`<b class="x">${money(left)}</b>`)+bar(paid,total)};
+window.debtWho=v=>{who=v;render()};
+window.debtAdd=()=>{const name=$('dn').value.trim(),amount=+$('da').value,date=$('dd').value;
+if(!name||!(amount>0)||!date)return alert(L('নাম, টাকা ও তারিখ দিন।','Enter name, amount and date.'));
+const o=db.debts.find(d=>d.id===edit);if(o&&amount<sum(pays(o.id)))return alert(L('পরিশোধ করা টাকার চেয়ে কম হতে পারবে না।','Cannot be less than the amount already paid.'));
+o?Object.assign(o,{name,amount,date}):db.debts.push({id:uid(),name,amount,date});save()};
+window.payAdd=()=>{const d=db.debts.find(d=>d.id===$('pw').value),amount=+$('pa').value,date=$('pd').value;
+if(!d||!(amount>0)||!date)return alert(L('পাওনাদার, তারিখ ও টাকা দিন।','Choose a lender, date and amount.'));
+const o=db.expenses.find(x=>x.id===edit&&x.debtId),max=due(d)+(o&&o.debtId===d.id?+o.amount:0);
+if(amount>max)return alert(L('বাকি টাকার চেয়ে বেশি: ','More than remaining: ')+money(max));
+const x={id:o?o.id:uid(),debtId:d.id,category:'Debt Payment',desc:d.name,date,amount,note:$('pn').value.trim()};
+o?Object.assign(o,x):db.expenses.push(x);save()};
+const editBtns=(k,id)=>`<br>${btn('Edit',`edit='${id}';render();scrollTo(0,0)`,'s')}${btn('Delete',`del('${k}','${id}')`,'s r')}`;
+views.Debt=()=>{const{total,paid,left}=totalsD(),eD=db.debts.find(d=>d.id===edit),eP=db.expenses.find(x=>x.id===edit&&x.debtId);
+if(who&&!db.debts.some(d=>d.id===who))who='';
+const list=pays(who).slice().sort((a,b)=>b.date.localeCompare(a.date)),months=[...new Set(list.map(x=>x.date.slice(0,7)))],lt=sum(list);
+const nameOf=id=>db.debts.find(d=>d.id===id)?.name||'';
+const opts=sel=>db.debts.map(d=>`<option value="${d.id}" ${d.id===sel?'selected':''}>${esc(d.name)}</option>`).join('');
+const last=months.slice(0,12).reverse(),vals=last.map(m=>sum(list.filter(x=>x.date.startsWith(m)))),mx=Math.max(1,...vals);
+const volume=last.length?`<svg viewBox="0 0 360 182">${vals.map((v,i)=>{const x=6+i*29,h=130*v/mx;return `<rect x="${x}" y="${160-h}" width="22" height="${h}" rx="3" fill="#e11d48"/><text x="${x+11}" y="${155-h}" font-size="8" text-anchor="middle" fill="#172337">${v>=1000?+(v/1000).toFixed(1)+'k':v}</text><text x="${x+11}" y="175" font-size="8" text-anchor="middle" fill="#718096">${tr(MN[+last[i].slice(5)-1]).slice(0,3)} ${last[i].slice(2,4)}</text>`}).join('')}</svg>`:'<small>—</small>';
+const empty='<small>'+L('এখনো কিছু নেই।','Nothing yet.')+'</small>';
+return card(L('ঋণের ড্যাশবোর্ড','Debt dashboard'),summary()+(total?donut([{n:L('পরিশোধ','Paid'),v:paid},{n:L('বাকি','Remaining'),v:left}].filter(x=>x.v>0)):''))+
+card(L('পরিশোধ করুন','Add a payment'),db.debts.length?`<select id="pw">${opts(eP?.debtId||who)}</select><input id="pd" type="date" value="${eP?.date||now()}">`+inp('pa','number',L('টাকা','Amount'),eP?.amount||'')+inp('pn','text',L('নোট','Note'),eP?.note||'')+btn(L('পরিশোধ রাখুন','Save payment'),'payAdd()'):'<small>'+L('আগে নিচে পাওনাদার যোগ করুন।','Add a lender below first.')+'</small>')+
+card(L('পাওনাদার যোগ করুন','Add a lender'),inp('dn','text',L('নাম','Name'),eD?.name||'')+inp('da','number',L('মোট কত পাবে','Total owed'),eD?.amount||'')+`<input id="dd" type="date" value="${eD?.date||now()}">`+btn(L('সংরক্ষণ','Save'),'debtAdd()'))+
+card(L('কে কত পাবে','By lender'),db.debts.map(d=>{const p=sum(pays(d.id));return row(d.name,`${d.date} · ${L('মোট','Total')} ${money(d.amount)} · ${L('পরিশোধ','Paid')} ${money(p)} (${pct(p,d.amount)})`,`<b class="x">${money(due(d))}</b>${editBtns('debts',d.id)}`)+bar(p,d.amount)}).join('')||empty)+
+card(L('রিপোর্ট বাছাই','Report for'),`<select onchange="debtWho(this.value)"><option value="">${L('সবাই','Everyone')}</option>${opts(who)}</select>`)+
+card(L('মাসভিত্তিক পরিশোধ (ভলিউম ও %)','Monthly payments (volume and %)'),volume+months.map(m=>{const v=sum(list.filter(x=>x.date.startsWith(m)));return `<small>${mname(m)}: <b>${money(v)}</b> (${pct(v,lt)})</small>`+bar(v,lt)}).join(''))+
+card(L('তারিখভিত্তিক তালিকা','Payments by date'),list.map(x=>row(x.date+' · '+nameOf(x.debtId),x.note,`<b class="g">${money(x.amount)}</b>${editBtns('expenses',x.id)}`)).join('')||empty)};
+const oldDash=views.Dashboard;
+views.Dashboard=()=>oldDash()+(db.debts.length?card(L('ঋণের অবস্থা','Debt status'),summary()):'');
+render();
+})();
+</script>
+</body>
+</html>
